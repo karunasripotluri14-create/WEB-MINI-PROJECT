@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag ensures proper scaling on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio | B.Tech CSE Student</title>
+
+    <!-- Embedded CSS3 Styles -->
+    <style>
+        /* ================= 1. GLOBAL RESET & BASE STYLES ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Enables smooth scrolling when clicking navigation anchor links */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        /* Reusable container to center content and maintain clean side margins */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ================= 2. NAVIGATION BAR ================= */
+        .navbar {
+            background-color: #0f172a; /* Dark Navy Blue */
+            color: #ffffff;
+            padding: 15px 0;
+            position: sticky; /* Keeps navbar visible at the top while scrolling */
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        /* Simple hover effect on navigation links */
+        .nav-links a:hover {
+            color: #38bdf8; /* Light Blue Highlight */
+        }
+
+        /* ================= 3. HOME / HERO SECTION ================= */
+        .hero-section {
+            background-color: #ffffff;
+            padding: 70px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .greeting {
+            color: #2563eb; /* Blue Accent */
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: #0f172a; /* Dark Navy Blue */
+            margin-bottom: 10px;
+        }
+
+        .hero-text h2 {
+            font-size: 1.2rem;
+            color: #475569;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .intro-summary {
+            color: #475569;
+            margin-bottom: 25px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: 2px solid #2563eb;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #2563eb; /* Blue Accent */
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #2563eb;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        /* Profile Image Styling */
+        .hero-image img {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 50%; /* Makes the placeholder image circular */
+            border: 5px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+            background-color: #f1f5f9;
+        }
+
+        /* ================= 4. GENERAL SECTION STYLING ================= */
+        .section {
+            padding: 60px 0;
+        }
+
+        .bg-light {
+            background-color: #f8fafc; /* Light Grey Background */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        /* ================= 5. ABOUT ME SECTION ================= */
+        .about-content {
+            max-width: 800px;
+            margin: 20px auto 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ================= 6. CARDS (EDUCATION & PROJECTS) ================= */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            flex: 1 1 300px; /* Responsive card width */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        .card .subtitle {
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .project-desc {
+            margin-bottom: 15px;
+        }
+
+        .tech-tag {
+            font-size: 0.88rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= 7. TECHNICAL SKILLS SECTION ================= */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .skill-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #2563eb; /* Blue accent top border */
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1 1 200px;
+            max-width: 240px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .skill-card h3 {
+            color: #0f172a;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        /* ================= 8. INTERESTS SECTION ================= */
+        .interests-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .interests-list li {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        /* ================= 9. CONTACT SECTION ================= */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .contact-info {
+            flex: 1 1 300px;
+        }
+
+        .contact-info h3 {
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .contact-info p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        .contact-details a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form-box {
+            flex: 1 1 400px;
+            background-color: #f8fafc;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 5px;
+            font-size: 0.92rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .form-note {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        /* ================= 10. FOOTER ================= */
+        .footer {
+            background-color: #0f172a; /* Dark Navy Blue */
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+        }
+
+        .footer-subtext {
+            color: #94a3b8;
+            font-size: 0.88rem;
+            margin-top: 5px;
+        }
+
+        /* ================= 11. MOBILE RESPONSIVENESS (MEDIA QUERIES) ================= */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= A. NAVIGATION BAR ================= -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">[YOUR NAME]</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= B. HOME / HERO SECTION ================= -->
+    <section id="home" class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <p class="greeting">Hello, I am</p>
+                <h1>[YOUR NAME]</h1>
+                <h2>B.Tech First-Year Student | Aspiring Software Developer</h2>
+                <p class="intro-summary">
+                    Welcome to my personal portfolio. I am a first-year Computer Science student 
+                    currently learning the fundamentals of programming, web design, and problem-solving.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Place a square photo named profile.jpg inside the 'images' folder -->
+                <img src="images/profile.jpg" alt="Profile photograph of [YOUR NAME]">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= C. ABOUT ME SECTION ================= -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>
+                    I am a first-year B.Tech Computer Science student with a strong passion for technology 
+                    and how software works behind the scenes. Having recently started my engineering journey, 
+                    I am focusing on building a solid foundation in computer fundamentals and programming logic.
+                </p>
+                <p>
+                    I enjoy learning new technical skills step by step. Currently, I am exploring front-end 
+                    web development using HTML and CSS while practicing basic coding problems in C and Python. 
+                    My goal is to continuously improve my problem-solving abilities and grow into a skilled 
+                    software developer capable of building useful real-world applications.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= D. EDUCATION SECTION ================= -->
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="card-grid">
+                <!-- Current Education Card -->
+                <div class="card">
+                    <span class="badge">Present</span>
+                    <h3>Bachelor of Technology (B.Tech)</h3>
+                    <p class="subtitle">Branch: [YOUR BRANCH, e.g., Computer Science &amp; Engineering]</p>
+                    <p><strong>College:</strong> [YOUR COLLEGE NAME]</p>
+                    <p><strong>Current Year:</strong> First Year (1st Year)</p>
+                </div>
+
+                <!-- Previous Education Card -->
+                <div class="card">
+                    <span class="badge">Completed</span>
+                    <h3>Intermediate / 12th Standard</h3>
+                    <p class="subtitle">Higher Secondary Education</p>
+                    <p><strong>School / Junior College:</strong> [YOUR PREVIOUS SCHOOL/COLLEGE NAME]</p>
+                    <p><strong>Stream:</strong> Science &amp; Mathematics (MPC)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= E. TECHNICAL SKILLS SECTION ================= -->
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">Technologies and subjects I am currently learning and practicing:</p>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML5</h3>
+                    <p>Beginner – Semantic tags, forms, tables, and page structure.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>CSS3</h3>
+                    <p>Beginner – Box model, Flexbox, styling, and responsive layouts.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Python Basics</h3>
+                    <p>Beginner – Variables, loops, functions, and basic data structures.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>C Programming Basics</h3>
+                    <p>Beginner – Conditional statements, arrays, pointers, and logic building.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Computer Fundamentals</h3>
+                    <p>Basic understanding of operating systems, hardware, and networks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= F. MY PROJECTS SECTION ================= -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">Beginner mini-projects created to practice web development:</p>
+
+            <div class="card-grid">
+                <!-- Project 1 -->
+                <div class="card project-card">
+                    <h3>Personal Portfolio Website</h3>
+                    <p class="project-desc">
+                        A personal responsive website created using HTML and CSS to showcase my 
+                        educational background, skills, and learning journey.
+                    </p>
+                    <p class="tech-tag"><strong>Technology Used:</strong> HTML5, CSS3</p>
+                    <a href="#home" class="project-link">View Project &rarr;</a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card project-card">
+                    <h3>Student Information Portal</h3>
+                    <p class="project-desc">
+                        A simple static webpage designed using HTML tables and CSS styling to 
+                        cleanly display student academic profiles and course details.
+                    </p>
+                    <p class="tech-tag"><strong>Technology Used:</strong> HTML5, CSS3</p>
+                    <a href="#projects" class="project-link">View Project &rarr;</a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card project-card">
+                    <h3>Online Book Store Interface</h3>
+                    <p class="project-desc">
+                        A basic webpage layout designed to display academic books, author names, 
+                        and pricing details using clean card grids.
+                    </p>
+                    <p class="tech-tag"><strong>Technology Used:</strong> HTML5, CSS3</p>
+                    <a href="#projects" class="project-link">View Project &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= G. MY INTERESTS SECTION ================= -->
+    <section id="interests" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">My Interests</h2>
+            <ul class="interests-list">
+                <li>Learning Programming</li>
+                <li>Exploring Artificial Intelligence</li>
+                <li>Web Development</li>
+                <li>Technology and Innovation</li>
+                <li>Problem Solving</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ================= H. CONTACT SECTION ================= -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            
+            <div class="contact-wrapper">
+                <!-- Left Column: Social & Email Details -->
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Feel free to reach out for academic discussions, project feedback, or learning collaborations.</p>
+                    <ul class="contact-details">
+                        <li><strong>Email:</strong> yourname@example.com</li>
+                        <li><strong>GitHub:</strong> <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a></li>
+                        <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/yourusername" target="_blank">linkedin.com/in/yourusername</a></li>
+                    </ul>
+                </div>
+
+                <!-- Right Column: Static HTML Contact Form -->
+                <div class="contact-form-box">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                    <p class="form-note">
+                        *Note: This contact form is a front-end UI design only and does not actually send messages, 
+                        as no backend server or JavaScript is used in this project.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= I. FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 [YOUR NAME]. All Rights Reserved.</p>
+            <p class="footer-subtext">Designed and Developed using HTML &amp; CSS.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
